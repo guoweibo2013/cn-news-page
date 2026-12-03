@@ -44,10 +44,34 @@ jobs:
       - name: Generate dashboard
         run: |
           mkdir -p dist
+          mkdir -p dist/world
           python3 cn-news-pulse/scripts/build_standalone.py \
             --output dist/index.html \
             --cache-dir .cache \
             --fail-if-empty
+
+          python3 world/news_server.py --port 4191 --bind 127.0.0.1 >/tmp/world-news.log 2>&1 &
+          WORLD_PID=$!
+          trap 'kill "$WORLD_PID" 2>/dev/null || true' EXIT
+          for attempt in {1..40}; do
+            if curl --fail --silent --max-time 1 http://127.0.0.1:4191/api/health >/dev/null; then
+              break
+            fi
+            sleep 0.25
+          done
+          curl --fail --silent --show-error --max-time 90 \
+            'http://127.0.0.1:4191/api/news?hours=720&region=all' \
+            -o dist/world/world-data.json
+          curl --fail --silent --show-error --max-time 45 \
+            'http://127.0.0.1:4191/api/social' \
+            -o dist/world/social-data.json
+          kill "$WORLD_PID" 2>/dev/null || true
+          trap - EXIT
+          cp world/news.html world/news.css world/news.js dist/world/
+          test -s dist/world/news.html
+          test -s dist/world/world-data.json
+          test -s dist/world/social-data.json
+
           if [ -d social ]; then
             cp -R social dist/
           fi

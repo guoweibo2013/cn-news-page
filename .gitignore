@@ -1,4 +1,9 @@
 cn-news-pulse/.cache/
+.cache/
+dist/
+world/.news-cache.json
+world/.social-cache.json
+world/.translation-cache.json
 __pycache__/
 *.pyc
 .DS_Store

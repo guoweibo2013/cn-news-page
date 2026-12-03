@@ -145,6 +145,22 @@ HTML_TEMPLATE = r"""<!doctype html>
     }
     .tab:hover { color: var(--ink); background: #f3f6fa; }
     .tab.active { color: var(--blue); background: var(--blue-soft); font-weight: 700; }
+    .world-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex: 0 0 auto;
+      padding: 9px 13px;
+      border: 1px solid #cfd9e7;
+      border-radius: 12px;
+      color: var(--blue);
+      background: white;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .world-link:hover { border-color: var(--blue); background: var(--blue-soft); }
     .snapshot { color: var(--muted); text-align: right; font-size: 13px; white-space: nowrap; }
     .snapshot strong { display: block; color: var(--ink); font-size: 14px; }
     .hero {
@@ -458,6 +474,7 @@ HTML_TEMPLATE = r"""<!doctype html>
       .topbar { align-items: flex-start; flex-wrap: wrap; }
       .tabs { order: 3; flex-basis: 100%; justify-content: flex-start; overflow-x: auto; }
       .snapshot { margin-left: auto; }
+      .world-link { order: 2; margin-left: auto; }
       .hero { grid-template-columns: 1fr; }
       .lead-grid { grid-template-columns: 1fr 1fr; }
       .split { grid-template-columns: 1fr; }
@@ -553,6 +570,7 @@ HTML_TEMPLATE = r"""<!doctype html>
         </div>
       </div>
       <nav class="tabs" id="tabs" aria-label="简报视图">__TABS__</nav>
+      <a class="world-link" href="./world/news.html">国际与社交 <span>↗</span></a>
       <div class="snapshot">
         <strong id="snapshotTime">__SNAPSHOT_TIME__</strong>
         单文件快照

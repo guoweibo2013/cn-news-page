@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="WORLD/WATCH 全球新闻聚合平台：按地区浏览公开国际新闻源，自动按事件聚类并保留原始报道链接。"
+    />
+    <title>国际与社交新闻 - 国内时事简报</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23151613'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23ff5d36' stroke-width='3'/%3E%3Cpath d='M14 32h36M32 14c8 9 8 27 0 36M32 14c-8 9-8 27 0 36' fill='none' stroke='%23ff5d36' stroke-width='2'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./news.css" />
+    <script src="./news.js" defer></script>
+  </head>
+  <body data-data-mode="static">
+    <div class="world-noise" aria-hidden="true"></div>
+    <div class="progress"><span id="progress-bar"></span></div>
+
+    <header class="news-header">
+      <a class="news-brand" href="./news.html" aria-label="WORLD WATCH 首页">
+        <span class="globe-mark" aria-hidden="true">
+          <i></i>
+        </span>
+        <span>WORLD<span>/</span>WATCH</span>
+      </a>
+
+      <nav class="news-nav" aria-label="页面导航">
+        <a class="active" href="#latest">全球快讯</a>
+        <a href="#social">社交热榜</a>
+        <a href="#regions">地区索引</a>
+        <a href="#sources">来源状态</a>
+        <a href="../">返回国内简报</a>
+      </nav>
+
+      <div class="live-pill" id="global-status">
+        <span class="live-dot"></span>
+        <span id="global-status-text">正在连接</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="world-hero">
+        <div class="hero-copy">
+          <div class="hero-topline">
+            <span>全球新闻索引</span>
+            <span id="hero-date">2026 / 12 / 03</span>
+            <span>公开新闻源</span>
+          </div>
+          <h1>
+            世界，<br />
+            <em>此刻。</em>
+          </h1>
+          <p class="hero-deck">
+            把分散在不同国家与地区的公开报道汇成一张实时版面。
+            同一事件自动聚合，重要线索优先呈现，每条信息都保留原始来源。
+          </p>
+          <div class="hero-meta">
+            <div>
+              <span>在线来源</span>
+              <strong id="hero-online">--</strong>
+            </div>
+            <div>
+              <span>事件数量</span>
+              <strong id="hero-stories">--</strong>
+            </div>
+            <div>
+              <span>最后同步</span>
+              <strong id="hero-sync">--:--</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="world-panel">
+          <div class="panel-head">
+            <span>地区信号</span>
+            <span>实时地图</span>
+          </div>
+          <div class="world-graphic" aria-hidden="true">
+            <div class="globe-lines">
+              <i></i><i></i><i></i><i></i>
+            </div>
+            <div class="globe-core">
+              <strong>24H</strong>
+              <span>新闻周期</span>
+            </div>
+            <span class="orbit-dot orbit-one"></span>
+            <span class="orbit-dot orbit-two"></span>
+            <span class="orbit-dot orbit-three"></span>
+          </div>
+          <div class="region-pulse" id="region-pulse" aria-label="地区新闻数量">
+            <div></div><div></div><div></div><div></div><div></div><div></div>
+          </div>
+          <div class="panel-foot">
+            <span>更新时间以本地时区显示</span>
+            <span>RSS / JSON</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="headline-ribbon" aria-label="最新标题">
+        <div class="ribbon-label">
+          <span class="pulse-dot"></span>
+          最新
+        </div>
+        <div class="ribbon-viewport">
+          <div class="ribbon-track" id="headline-ribbon">
+            <span>正在读取国际新闻源...</span>
+          </div>
+        </div>
+        <div class="ribbon-time" id="ribbon-time">本地时间</div>
+      </section>
+
+      <section class="social-band" id="social">
+        <div class="social-heading">
+          <div>
+            <span class="section-index">社交热榜 / 实时公开讨论</span>
+            <h2>人们在热议什么</h2>
+          </div>
+          <div class="social-controls">
+            <div class="social-tabs" role="group" aria-label="社交平台筛选">
+              <button class="social-tab active" type="button" data-social="all">全部</button>
+              <button class="social-tab" type="button" data-social="hackernews">Hacker News</button>
+              <button class="social-tab" type="button" data-social="lemmy">Lemmy</button>
+            </div>
+            <span class="social-availability">X、TikTok、Instagram 暂未授权</span>
+          </div>
+        </div>
+        <div class="social-grid" id="social-grid">
+          <article class="social-skeleton"></article>
+          <article class="social-skeleton"></article>
+          <article class="social-skeleton"></article>
+        </div>
+      </section>
+
+      <section class="news-toolbar-wrap" id="latest">
+        <div class="news-toolbar">
+          <label class="news-search">
+            <span aria-hidden="true">⌕</span>
+            <input
+              id="news-search"
+              type="search"
+              placeholder="搜索国家、人物或事件"
+              autocomplete="off"
+              aria-label="搜索新闻"
+            />
+            <kbd>/</kbd>
+          </label>
+
+          <div class="time-filter" role="group" aria-label="时间范围">
+            <button class="time-button" type="button" data-hours="6">6时</button>
+            <button class="time-button active" type="button" data-hours="24">24时</button>
+            <button class="time-button" type="button" data-hours="72">3天</button>
+            <button class="time-button" type="button" data-hours="168">7天</button>
+          </div>
+
+          <button class="refresh-button" id="refresh-button" type="button">
+            <span class="refresh-icon" aria-hidden="true">↻</span>
+            <span>刷新</span>
+          </button>
+        </div>
+
+        <div class="region-filter" id="regions" role="group" aria-label="按地区筛选">
+          <button class="region-button active" type="button" data-region="all">
+            <span class="region-symbol">◎</span>
+            全部地区
+          </button>
+          <button class="region-button" type="button" data-region="Global">
+            <span class="region-symbol global">◌</span>
+            全球议题
+          </button>
+          <button class="region-button" type="button" data-region="Europe">
+            <span class="region-symbol europe">EU</span>
+            欧洲
+          </button>
+          <button class="region-button" type="button" data-region="Middle East">
+            <span class="region-symbol mideast">ME</span>
+            中东
+          </button>
+          <button class="region-button" type="button" data-region="Americas">
+            <span class="region-symbol americas">AM</span>
+            美洲
+          </button>
+          <button class="region-button" type="button" data-region="Africa">
+            <span class="region-symbol africa">AF</span>
+            非洲
+          </button>
+          <button class="region-button" type="button" data-region="Asia-Pacific">
+            <span class="region-symbol asia">AP</span>
+            亚太
+          </button>
+        </div>
+      </section>
+
+      <section class="briefing-grid">
+        <div class="feed-column">
+          <div class="section-heading">
+            <div>
+            <span class="section-index">01 / 新闻流</span>
+              <h2>全球快讯</h2>
+            </div>
+            <div class="results-meta">
+              <span id="results-count">正在聚合</span>
+              <span class="translation-chip" id="translation-status">中文翻译</span>
+              <span class="sync-indicator" id="sync-indicator">
+                <i></i>
+                同步中
+              </span>
+            </div>
+          </div>
+
+          <article class="lead-story" id="lead-story">
+            <div class="skeleton skeleton-tag"></div>
+            <div class="skeleton skeleton-title"></div>
+            <div class="skeleton skeleton-copy"></div>
+            <div class="skeleton skeleton-copy short"></div>
+          </article>
+
+          <div class="feed-list" id="news-list" aria-live="polite"></div>
+
+          <div class="empty-state" id="empty-state" hidden>
+            <span>NO STORIES</span>
+            <h3>这个筛选条件下暂时没有报道</h3>
+            <p>扩大时间范围，或切换到“全部地区”。</p>
+          </div>
+
+          <button class="load-more" id="load-more" type="button" hidden>
+            显示更多事件
+            <span aria-hidden="true">＋</span>
+          </button>
+        </div>
+
+        <aside class="side-column">
+          <section class="watch-card coverage-card">
+            <div class="watch-heading">
+              <span>地区索引</span>
+              <span>事件数</span>
+            </div>
+            <h3>地区脉搏</h3>
+            <div class="coverage-bars" id="coverage-bars"></div>
+          </section>
+
+          <section class="watch-card sources-card" id="sources">
+            <div class="watch-heading">
+              <span>来源健康</span>
+              <span id="source-online-label">-- / --</span>
+            </div>
+            <h3>来源状态</h3>
+            <div class="source-list" id="source-list"></div>
+          </section>
+
+          <section class="watch-card method-card">
+            <span class="method-number">02</span>
+            <div class="method-line"></div>
+            <h3>这份版面如何生成</h3>
+            <p>
+              后端并行读取公开 RSS，清理重复链接，再将相似标题归为同一事件。
+              热度优先考虑“多少家独立来源共同报道”，而不是单纯依赖发布时间。
+            </p>
+            <div class="method-tags">
+              <span>公开 RSS</span>
+              <span>事件聚类</span>
+              <span>原始链接</span>
+            </div>
+          </section>
+
+          <section class="watch-card time-card">
+            <span>本地时间</span>
+            <strong id="local-clock">--:--:--</strong>
+            <p>亚洲/上海 · 公开来源自动刷新</p>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="news-footer">
+      <div>
+        <span class="globe-mark small" aria-hidden="true"><i></i></span>
+        <strong>WORLD/WATCH</strong>
+      </div>
+      <p>公开来源聚合 · 事件去重 · 原始报道可追溯 · 机器翻译由 MyMemory 提供</p>
+      <a href="../">返回国内简报 ↗</a>
+    </footer>
+
+    <div class="connection-banner" id="connection-banner" hidden>
+      <span>!</span>
+      <p id="connection-message">新闻服务没有连接</p>
+      <button type="button" id="retry-button">重试</button>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
