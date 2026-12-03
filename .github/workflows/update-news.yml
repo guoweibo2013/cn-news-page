@@ -65,6 +65,10 @@ jobs:
           curl --fail --silent --show-error --max-time 45 \
             'http://127.0.0.1:4191/api/social' \
             -o dist/world/social-data.json
+          python3 world/translate_static.py \
+            dist/world/world-data.json \
+            dist/world/social-data.json \
+            --cache .cache/world-translations.json
           kill "$WORLD_PID" 2>/dev/null || true
           trap - EXIT
           cp world/news.html world/news.css world/news.js dist/world/
