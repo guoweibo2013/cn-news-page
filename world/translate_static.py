@@ -54,6 +54,15 @@ def main() -> int:
         cache = json.loads(cache_path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         cache = {}
+    seed_path = Path(__file__).with_name("manual-translations.json")
+    seed_items = []
+    try:
+        seed = json.loads(seed_path.read_text(encoding="utf-8"))
+        if isinstance(seed, dict):
+            seed_items = list(seed.items())
+            cache.update(seed)
+    except (OSError, json.JSONDecodeError):
+        pass
 
     news = json.loads(news_path.read_text(encoding="utf-8"))
     social = json.loads(social_path.read_text(encoding="utf-8"))
@@ -85,8 +94,19 @@ def main() -> int:
             continue
         targets.append((source, target, translated_key))
 
+    def cached_translation(source: str) -> str | None:
+        exact = cache.get(source)
+        if exact:
+            return exact
+        for seed_source, translated in seed_items:
+            if len(seed_source) >= 20 and (
+                source.startswith(seed_source) or seed_source.startswith(source)
+            ):
+                return translated
+        return None
+
     pending_sources = list(
-        dict.fromkeys(source for source, _, _ in targets if not cache.get(source))
+        dict.fromkeys(source for source, _, _ in targets if not cached_translation(source))
     )
     total = len(pending_sources)
     print(f"translating {total} new strings")
@@ -96,7 +116,7 @@ def main() -> int:
         if translated:
             cache[source] = translated
     for source, target, translated_key in targets:
-        translated = cache.get(source)
+        translated = cached_translation(source)
         if translated:
             target[translated_key] = translated
 

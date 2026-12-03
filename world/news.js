@@ -165,7 +165,9 @@ async function translateTexts(texts) {
   }
 
   return Object.fromEntries(
-    unique.map((text) => [text, translationMemory.get(text) || text]),
+    unique
+      .filter((text) => translationMemory.has(text))
+      .map((text) => [text, translationMemory.get(text)]),
   );
 }
 
