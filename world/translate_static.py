@@ -66,7 +66,7 @@ def main() -> int:
 
     news = json.loads(news_path.read_text(encoding="utf-8"))
     social = json.loads(social_path.read_text(encoding="utf-8"))
-    clusters = sorted(
+    sorted_clusters = sorted(
         news.get("clusters", []),
         key=lambda item: (
             item.get("source_count", 0),
@@ -74,7 +74,29 @@ def main() -> int:
             item.get("published", ""),
         ),
         reverse=True,
-    )[:40]
+    )
+    region_queues = {
+        region: []
+        for region in (
+            "Global",
+            "Europe",
+            "Middle East",
+            "Americas",
+            "Africa",
+            "Asia-Pacific",
+        )
+    }
+    for cluster in sorted_clusters[1:]:
+        region_queues.setdefault(cluster.get("region", "Global"), []).append(cluster)
+    clusters = sorted_clusters[:1]
+    remaining = max(0, len(sorted_clusters) - 1)
+    while remaining:
+        for region in region_queues:
+            queue = region_queues[region]
+            if queue:
+                clusters.append(queue.pop(0))
+                remaining -= 1
+    clusters = clusters[:40]
     social_items = social.get("items", [])[:32]
 
     fields = []
