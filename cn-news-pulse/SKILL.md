@@ -43,6 +43,16 @@ python3 "$SKILL_DIR/scripts/build_standalone.py" \
 - `digest.md`：当日摘要
 - `digest.xml`：可订阅的 Atom 日报
 
+需要启用 GoatCounter 访问统计时，在生成目录执行：
+
+```bash
+python3 "$SKILL_DIR/scripts/inject_analytics.py" \
+  /absolute/path/to/dist \
+  --goatcounter-code "你的站点代码"
+```
+
+GitHub Pages 工作流从仓库变量 `GOATCOUNTER_CODE` 读取站点代码。脚本会为首页、事件永久页和国际页注入不依赖 Cookie 的访问统计，同时记录标签切换、筛选和事件详情打开等匿名事件。
+
 `--cache-dir` 保存跨运行事件状态和来源健康历史；省略时仍会生成页面，但无法识别“新事件/刚刚更新”。`--fail-if-empty` 用于云端发布，避免用空页面覆盖上一份成功结果。
 
 报刊时评使用独立分类，不混入普通新闻主榜：

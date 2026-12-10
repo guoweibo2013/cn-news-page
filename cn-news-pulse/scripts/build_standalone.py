@@ -823,6 +823,12 @@ HTML_TEMPLATE = r"""<!doctype html>
       watched: "我的关注",
     };
 
+    const trackAnalytics = (path, title) => {
+      if (window.goatcounter?.count) {
+        window.goatcounter.count({ path, title, event: true });
+      }
+    };
+
     const matchesFilter = (event) => {
       if (activeFilter === "new") return event.change === "new";
       if (activeFilter === "official") return Boolean(event.official_publishers?.length);
@@ -1024,6 +1030,7 @@ HTML_TEMPLATE = r"""<!doctype html>
       document.getElementById("dialogTitle").textContent = event.title;
       const klass = statusClass(event.status);
       const reasons = usefulReasons(event).map((reason) => `<span class="reason">${esc(reason)}</span>`).join("");
+      trackAnalytics(`event/open/${event.event_id}`, "打开事件时间线");
       const timeline = (event.timeline || []).map((item) => `
         <li class="${item.tier}">
           <time>${displayTime(item.time)} · ${esc(item.publisher || item.source)}</time>
@@ -1165,6 +1172,7 @@ HTML_TEMPLATE = r"""<!doctype html>
         history.replaceState(null, "", `?view=${report.id}&filter=all`);
         render();
         renderWatch();
+        trackAnalytics(`tab/${report.id}`, `${report.label}切换`);
         toast(`${report.label} 已加载`);
       });
       tabs.appendChild(button);
@@ -1198,6 +1206,7 @@ HTML_TEMPLATE = r"""<!doctype html>
       url.searchParams.set("filter", activeFilter);
       history.replaceState(null, "", url);
       render();
+      trackAnalytics(`filter/${activeFilter}`, `${filterLabel[activeFilter]}筛选`);
       toast(`正在查看${filterLabel[activeFilter]}`);
     });
 

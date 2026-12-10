@@ -42,6 +42,8 @@ jobs:
             cn-news-state-
 
       - name: Generate dashboard
+        env:
+          GOATCOUNTER_CODE: ${{ vars.GOATCOUNTER_CODE }}
         run: |
           mkdir -p dist
           mkdir -p dist/world
@@ -79,10 +81,17 @@ jobs:
           if [ -d social ]; then
             cp -R social dist/
           fi
+          python3 cn-news-pulse/scripts/inject_analytics.py \
+            dist \
+            --goatcounter-code "$GOATCOUNTER_CODE"
           test -s dist/index.html
           test -s dist/data.json
           test -s dist/events/index.html
           test -s dist/sitemap.xml
+          if [ -n "$GOATCOUNTER_CODE" ]; then
+            grep -q "goatcounter" dist/index.html
+            grep -q "goatcounter" dist/world/news.html
+          fi
 
       - name: Open daily digest issue
         if: github.event_name == 'schedule' && github.event.schedule == '5 0 * * *'
