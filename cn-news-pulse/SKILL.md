@@ -19,13 +19,13 @@ python3 "$SKILL_DIR/scripts/news_pulse.py" --hours 24 --limit 12 --emit markdown
 3. 用户给出主题、人物或产品名时，把主题作为第一个位置参数：
 
 ```bash
-python3 "$SKILL_DIR/scripts/news_pulse.py" "神舟二十四号" --hours 72 --emit markdown
+python3 "$SKILL_DIR/scripts/news_pulse.py" "人工智能" --hours 72 --emit markdown
 ```
 
 4. 需要机器可读结果时使用 `--emit json`。需要可浏览的独立页面时使用 `--emit html --output /absolute/path/brief.html`。
 5. 原样保留新闻链接、发布时间、来源状态和不确定性提示。不要补写脚本没有返回的事实、引语、数字或链接。
 
-需要把“今日要闻、报刊时评、神舟二十四号、6小时科技”合成一个可离线打开、可切换和搜索的页面时：
+需要把“今日要闻、报刊时评、6小时科技”合成一个可离线打开、可切换和搜索的页面时：
 
 ```bash
 python3 "$SKILL_DIR/scripts/build_standalone.py" \

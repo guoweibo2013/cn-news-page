@@ -41,15 +41,6 @@ PRESETS = (
         "limit": 12,
     },
     {
-        "id": "shenzhou",
-        "label": "神舟二十四号",
-        "description": "过去 72 小时任务进展与相关报道",
-        "hours": 72,
-        "category": "all",
-        "topic": "神舟二十四号",
-        "limit": 8,
-    },
-    {
         "id": "tech",
         "label": "6小时科技",
         "description": "最近 6 小时科技、产业与数字技术动态",
