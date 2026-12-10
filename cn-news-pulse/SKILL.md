@@ -34,9 +34,12 @@ python3 "$SKILL_DIR/scripts/build_standalone.py" \
   --fail-if-empty
 ```
 
-该页面包含事件详情、时间线、来源对比、官方来源标签、新事件/更新状态、关键词关注、阅读记录、分享链接、PWA安装和15分钟自动刷新。页面目录还会生成：
+该页面包含事件详情、时间线、来源对比、官方来源标签、新事件/更新状态、关键词关注、阅读记录、事件筛选、来源健康摘要、过期提醒、稳定事件永久链接、页面分享预览、PWA安装和15分钟局部刷新。页面目录还会生成：
 
 - `manifest.webmanifest` 和 `sw.js`：安装与离线缓存
+- `data.json`：供页面局部刷新使用
+- `events/`：最近7天事件永久页面和档案
+- `robots.txt` 和 `sitemap.xml`：搜索收录
 - `digest.md`：当日摘要
 - `digest.xml`：可订阅的 Atom 日报
 

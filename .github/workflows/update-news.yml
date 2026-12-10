@@ -80,6 +80,9 @@ jobs:
             cp -R social dist/
           fi
           test -s dist/index.html
+          test -s dist/data.json
+          test -s dist/events/index.html
+          test -s dist/sitemap.xml
 
       - name: Open daily digest issue
         if: github.event_name == 'schedule' && github.event.schedule == '5 0 * * *'
