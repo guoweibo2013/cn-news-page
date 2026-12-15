@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#17233d">
+  <meta name="description" content="AI 情报站：聚合国内可访问的公开热榜、财经快讯与 RSS 来源，提供跨源信号索引和本机 AI 实时系统入口。">
+  <link rel="canonical" href="https://guoweibo2013.github.io/cn-news-page/intelligence/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AI 情报站 · 国内时事简报">
+  <meta property="og:description" content="15 个公开热榜来源、3 个 RSS 来源与跨源信号索引；完整生成式 AI 研判在本机运行。">
+  <meta property="og:url" content="https://guoweibo2013.github.io/cn-news-page/intelligence/">
+  <meta property="og:image" content="https://guoweibo2013.github.io/cn-news-page/icon-512.png">
+  <link rel="icon" href="../icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./intelligence.css">
+  <script src="./intelligence.js" defer></script>
+  <title>AI 情报站 · 国内时事简报</title>
+</head>
+<body>
+  <div class="page-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="../" aria-label="返回国内时事简报">
+      <span class="brand-mark" aria-hidden="true">智</span>
+      <span>
+        <strong>AI 情报站</strong>
+        <small>LOCAL INTELLIGENCE · 公开信号索引</small>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="站点导航">
+      <a href="../">国内简报</a>
+      <a href="../world/news.html">国际与社交</a>
+      <a class="active" href="./" aria-current="page">AI 情报</a>
+    </nav>
+
+    <a class="local-button" href="http://127.0.0.1:8788/" target="_blank" rel="noopener">
+      打开本机完整版 <span aria-hidden="true">↗</span>
+    </a>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><i></i> AI INTELLIGENCE · PUBLIC SIGNALS</div>
+        <h1>先看信号，<br><em>再看全局。</em></h1>
+        <p>
+          聚合国内可直接访问的公开热榜、财经快讯与 RSS，自动提炼跨来源焦点。
+          公开页面负责快速浏览；完整生成式 AI 研判由安装在你电脑上的本地模型完成。
+        </p>
+        <div class="hero-actions">
+          <a class="primary-action" href="http://127.0.0.1:8788/" target="_blank" rel="noopener">
+            打开本机 AI 实时系统
+          </a>
+          <button class="secondary-action" id="refresh-data" type="button">重新读取快照</button>
+        </div>
+        <p class="local-note">
+          本机入口仅在已安装 Local Insight 的设备上可用；其他访客可正常浏览本页公开快照。
+        </p>
+      </div>
+
+      <aside class="radar-panel" aria-label="情报数据概况">
+        <div class="panel-head">
+          <span>情报雷达</span>
+          <span id="sync-state">正在同步</span>
+        </div>
+        <div class="radar-map" aria-hidden="true">
+          <div class="radar-ring ring-one"></div>
+          <div class="radar-ring ring-two"></div>
+          <div class="radar-ring ring-three"></div>
+          <span class="radar-core">INSIGHT</span>
+          <i class="radar-dot dot-one"></i>
+          <i class="radar-dot dot-two"></i>
+          <i class="radar-dot dot-three"></i>
+        </div>
+        <div class="metric-grid">
+          <div><strong id="metric-sources">--</strong><span>可用来源</span></div>
+          <div><strong id="metric-hot">--</strong><span>热榜条目</span></div>
+          <div><strong id="metric-rss">--</strong><span>RSS 条目</span></div>
+          <div><strong id="metric-signals">--</strong><span>跨源信号</span></div>
+        </div>
+        <div class="panel-foot">
+          <span id="generated-at">等待数据</span>
+          <span>页面公开读取静态快照</span>
+        </div>
+      </aside>
+    </section>
+
+    <div class="method-strip">
+      <strong>公开版</strong>
+      <span>自动聚合与信号索引每 15 分钟重新生成</span>
+      <span>不依赖访客访问境外接口</span>
+      <span>完整 AI 摘要仅在本机模型中运行</span>
+    </div>
+
+    <section class="workspace" aria-live="polite">
+      <div class="workspace-head">
+        <div class="view-tabs" role="tablist" aria-label="情报视图">
+          <button class="view-tab active" type="button" role="tab" aria-selected="true" data-view="overview">情报总览</button>
+          <button class="view-tab" type="button" role="tab" aria-selected="false" data-view="sources">热榜来源</button>
+          <button class="view-tab" type="button" role="tab" aria-selected="false" data-view="rss">RSS 精选</button>
+        </div>
+
+        <label class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <span class="sr-only">搜索情报标题</span>
+          <input id="search-input" type="search" placeholder="搜索事件、公司、地区或关键词" autocomplete="off">
+        </label>
+      </div>
+
+      <div class="status-message" id="status-message">
+        <span class="spinner" aria-hidden="true"></span>
+        正在加载公开情报快照…
+      </div>
+
+      <section id="view-overview" class="view-panel" role="tabpanel"></section>
+      <section id="view-sources" class="view-panel" role="tabpanel" hidden></section>
+      <section id="view-rss" class="view-panel" role="tabpanel" hidden></section>
+    </section>
+
+    <footer class="site-footer">
+      <div>
+        <strong>AI 情报站</strong>
+        <span>公开信息自动聚合，不替代原始来源和专业判断。</span>
+      </div>
+      <div class="footer-links">
+        <a href="../">国内时事简报</a>
+        <a href="../world/news.html">国际与社交</a>
+        <a href="../events/index.html">事件档案</a>
+        <a href="./data.json" target="_blank" rel="noopener">数据快照</a>
+      </div>
+    </footer>
+  </main>
+
+  <noscript>
+    <div class="noscript">此页面需要 JavaScript 才能读取公开情报快照。</div>
+  </noscript>
+</body>
+</html>

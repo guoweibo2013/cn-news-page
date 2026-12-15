@@ -161,6 +161,12 @@ HTML_TEMPLATE = r"""<!doctype html>
     }
     .tab:hover { color: var(--ink); background: #f3f6fa; }
     .tab.active { color: var(--blue); background: var(--blue-soft); font-weight: 700; }
+    .portal-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 0 0 auto;
+    }
     .world-link {
       display: inline-flex;
       align-items: center;
@@ -177,6 +183,8 @@ HTML_TEMPLATE = r"""<!doctype html>
       white-space: nowrap;
     }
     .world-link:hover { border-color: var(--blue); background: var(--blue-soft); }
+    .intelligence-link { color: #a13d3d; border-color: #efd6d2; background: #fff8f6; }
+    .intelligence-link:hover { color: #8d2f2f; border-color: #dcb7b1; background: var(--red-soft); }
     .snapshot {
       flex: 0 0 190px;
       color: var(--muted);
@@ -557,7 +565,7 @@ HTML_TEMPLATE = r"""<!doctype html>
       .topbar { align-items: flex-start; flex-wrap: wrap; }
       .tabs { order: 3; flex-basis: 100%; justify-content: flex-start; overflow-x: auto; }
       .snapshot { margin-left: auto; }
-      .world-link { order: 2; margin-left: auto; }
+      .portal-links { order: 2; margin-left: auto; }
       .hero { grid-template-columns: 1fr; }
       .lead-grid { grid-template-columns: 1fr 1fr; }
       .split { grid-template-columns: 1fr; }
@@ -663,7 +671,10 @@ HTML_TEMPLATE = r"""<!doctype html>
         </div>
       </div>
       <nav class="tabs" id="tabs" role="tablist" aria-label="简报视图">__TABS__</nav>
-      <a class="world-link" href="./world/news.html">国际与社交 <span>↗</span></a>
+      <div class="portal-links">
+        <a class="world-link" href="./world/news.html">国际与社交 <span>↗</span></a>
+        <a class="world-link intelligence-link" href="./intelligence/">AI 情报 <span>↗</span></a>
+      </div>
       <div class="snapshot">
         <strong id="snapshotTime">__SNAPSHOT_TIME__</strong>
         静态快照
@@ -1931,6 +1942,7 @@ self.addEventListener("fetch", (event) => {{
         "",
         "events/index.html",
         "world/news.html",
+        "intelligence/index.html",
         *event_paths,
     ]
     lastmod = generated_at.date().isoformat()

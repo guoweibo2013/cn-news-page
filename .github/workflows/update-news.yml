@@ -78,6 +78,17 @@ jobs:
           test -s dist/world/world-data.json
           test -s dist/world/social-data.json
 
+          mkdir -p dist/intelligence
+          python3 intelligence/build_snapshot.py \
+            --output dist/intelligence/data.json \
+            --fail-if-empty
+          cp intelligence/index.html intelligence/intelligence.css intelligence/intelligence.js \
+            dist/intelligence/
+          test -s dist/intelligence/index.html
+          test -s dist/intelligence/intelligence.css
+          test -s dist/intelligence/intelligence.js
+          test -s dist/intelligence/data.json
+
           if [ -d social ]; then
             cp -R social dist/
           fi
@@ -91,6 +102,7 @@ jobs:
           if [ -n "$GOATCOUNTER_CODE" ]; then
             grep -q "goatcounter" dist/index.html
             grep -q "goatcounter" dist/world/news.html
+            grep -q "goatcounter" dist/intelligence/index.html
           fi
 
       - name: Open daily digest issue
